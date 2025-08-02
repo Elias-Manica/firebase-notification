@@ -1,0 +1,316 @@
+/* Reset e configurações básicas */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+  color: white;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.app-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+/* Main content */
+.app-main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Cards base */
+.status-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.status-card,
+.warning-card,
+.action-card,
+.success-card,
+.error-card,
+.info-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.status-card:hover,
+.warning-card:hover,
+.action-card:hover,
+.success-card:hover,
+.error-card:hover,
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Status cards específicos */
+.status-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #555;
+  font-weight: 600;
+}
+
+.status-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Warning card */
+.warning-card {
+  border-left: 4px solid #ff9800;
+  margin-bottom: 20px;
+}
+
+.warning-card h3 {
+  color: #e65100;
+  margin-bottom: 12px;
+}
+
+/* Action card */
+.action-card {
+  border-left: 4px solid #2196f3;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.action-card h3 {
+  color: #1976d2;
+  margin-bottom: 12px;
+}
+
+.action-card p {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+/* Success card */
+.success-card {
+  border-left: 4px solid #4caf50;
+  margin-bottom: 20px;
+}
+
+.success-card h3 {
+  color: #2e7d32;
+  margin-bottom: 12px;
+}
+
+/* Error card */
+.error-card {
+  border-left: 4px solid #f44336;
+  margin-bottom: 20px;
+}
+
+.error-card h3 {
+  color: #c62828;
+  margin-bottom: 12px;
+}
+
+.error-card ol {
+  margin-left: 20px;
+  margin-top: 12px;
+}
+
+.error-card li {
+  margin-bottom: 8px;
+  color: #666;
+}
+
+/* Info card */
+.info-card {
+  border-left: 4px solid #9c27b0;
+}
+
+.info-card h3 {
+  color: #7b1fa2;
+  margin-bottom: 16px;
+}
+
+.info-card ul {
+  list-style: none;
+}
+
+.info-card li {
+  margin-bottom: 12px;
+  padding-left: 20px;
+  position: relative;
+  color: #666;
+}
+
+.info-card li::before {
+  content: '•';
+  color: #9c27b0;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* Buttons */
+.primary-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.copy-button {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.copy-button:hover {
+  background: #e0e0e0;
+  border-color: #bbb;
+}
+
+/* Token section */
+.token-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.token-section h4 {
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 1rem;
+}
+
+.token-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.token-text {
+  flex: 1;
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 6px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.85rem;
+  word-break: break-all;
+  border: 1px solid #e9ecef;
+  color: #495057;
+}
+
+.token-hint {
+  font-size: 0.9rem;
+  color: #6c757d;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .app {
+    padding: 16px;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .app-header p {
+    font-size: 1rem;
+  }
+
+  .status-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .status-card,
+  .warning-card,
+  .action-card,
+  .success-card,
+  .error-card,
+  .info-card {
+    padding: 20px;
+  }
+
+  .token-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .copy-button {
+    align-self: flex-end;
+    width: fit-content;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .status-card,
+  .warning-card,
+  .action-card,
+  .success-card,
+  .error-card,
+  .info-card {
+    padding: 16px;
+  }
+}
