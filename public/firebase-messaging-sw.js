@@ -32,16 +32,30 @@ messaging.onBackgroundMessage((payload) => {
   const notificationTitle = payload.notification?.title || 'Nova notificação';
   const notificationOptions = {
     body: payload.notification?.body || 'Você tem uma nova mensagem!',
-    icon: '/vite.svg',
-    badge: '/vite.svg',
+    icon: payload.notification?.image || '/vite.svg', // Usa imagem da notificação ou fallback
+    badge: payload.notification?.image || '/vite.svg', // Usa imagem da notificação ou fallback
+    image: payload.notification?.image, // Imagem grande da notificação
     data: payload.data || {},
+    tag: 'firebase-notification', // Tag para evitar duplicatas
+    requireInteraction: false, // Não requer interação
   };
 
-  // Mostrar a notificação
-  return self.registration.showNotification(
-    notificationTitle,
-    notificationOptions
-  );
+  // Verificar se já existe uma notificação com a mesma tag
+  self.registration.getNotifications().then((notifications) => {
+    const existingNotification = notifications.find(
+      (n) => n.tag === 'firebase-notification'
+    );
+    if (existingNotification) {
+      console.log('Notificação já existe, atualizando...');
+      existingNotification.close();
+    }
+
+    // Mostrar a notificação
+    return self.registration.showNotification(
+      notificationTitle,
+      notificationOptions
+    );
+  });
 });
 
 // Listener para cliques na notificação

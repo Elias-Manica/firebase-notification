@@ -1,5 +1,6 @@
 import { initializeApp } from 'firebase/app';
 import { getMessaging, getToken, onMessage } from 'firebase/messaging';
+import type { Unsubscribe } from 'firebase/messaging';
 
 interface MessagePayload {
   notification?: {
@@ -7,6 +8,13 @@ interface MessagePayload {
     body?: string;
   };
   data?: Record<string, string>;
+}
+
+// Extender a interface Window para incluir o listener
+declare global {
+  interface Window {
+    firebaseMessageListener?: Unsubscribe;
+  }
 }
 
 // Configuração do Firebase usando variáveis de ambiente
@@ -57,7 +65,14 @@ export const requestNotificationPermission = async (): Promise<
 // Função para escutar mensagens em primeiro plano
 export const onMessageListener = () => {
   return new Promise<MessagePayload>((resolve) => {
-    onMessage(messaging, (payload) => {
+    // Verificar se já existe um listener ativo
+    if (window.firebaseMessageListener) {
+      console.log('Listener já existe, removendo anterior...');
+      window.firebaseMessageListener();
+    }
+
+    // Criar novo listener
+    window.firebaseMessageListener = onMessage(messaging, (payload) => {
       console.log('Mensagem recebida em primeiro plano:', payload);
       resolve(payload as MessagePayload);
     });

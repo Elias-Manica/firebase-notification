@@ -48,20 +48,31 @@ export const useNotifications = () => {
     }
   }, []);
 
-  // Escutar mensagens em primeiro plano
+  // Escutar mensagens em primeiro plano (apenas uma vez)
   useEffect(() => {
+    let isSubscribed = true;
+
     if (state.isSupported && state.permission === 'granted') {
       onMessageListener()
         .then((payload: MessagePayload) => {
-          console.log('Mensagem recebida:', payload);
-          // Aqui você pode mostrar uma notificação customizada
-          // ou atualizar o estado da aplicação
+          if (isSubscribed) {
+            console.log('Mensagem recebida:', payload);
+            // Aqui você pode mostrar uma notificação customizada
+            // ou atualizar o estado da aplicação
+          }
         })
         .catch((err) => {
-          console.error('Erro ao escutar mensagens:', err);
+          if (isSubscribed) {
+            console.error('Erro ao escutar mensagens:', err);
+          }
         });
     }
-  }, [state.isSupported, state.permission]);
+
+    // Cleanup function para evitar múltiplos listeners
+    return () => {
+      isSubscribed = false;
+    };
+  }, []); // Dependências vazias para executar apenas uma vez
 
   const requestToken = async () => {
     setState((prev) => ({ ...prev, isLoading: true, error: null }));

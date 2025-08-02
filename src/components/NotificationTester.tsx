@@ -37,8 +37,8 @@ export const NotificationTester = ({ token }: NotificationTesterProps) => {
 
       const notification = new Notification(title, {
         body,
-        icon: '/vite.svg',
-        badge: '/vite.svg',
+        icon: data?.image || '/vite.svg', // Usa imagem dos dados ou fallback
+        badge: data?.image || '/vite.svg', // Usa imagem dos dados ou fallback
         data,
         requireInteraction: true, // Mantém a notificação visível até clicar
         silent: false, // Permite som
@@ -123,6 +123,18 @@ export const NotificationTester = ({ token }: NotificationTesterProps) => {
             prompt('Digite o corpo da notificação:') ||
             'Esta é uma notificação customizada!';
           await showNotification(customTitle, customBody);
+          break;
+        }
+
+        case 'with-image': {
+          await showNotification(
+            '🖼️ Notificação com Imagem',
+            'Esta notificação tem uma imagem personalizada!',
+            {
+              image: 'https://cdn.arcotech.io/iris-ds/brand/sas/icon.svg',
+              type: 'image-notification',
+            }
+          );
           break;
         }
 
@@ -233,6 +245,14 @@ export const NotificationTester = ({ token }: NotificationTesterProps) => {
           className='test-button custom'
         >
           ✏️ Customizada
+        </button>
+
+        <button
+          onClick={() => testNotification('with-image')}
+          disabled={isLoading}
+          className='test-button image'
+        >
+          🖼️ Com Imagem
         </button>
 
         <button

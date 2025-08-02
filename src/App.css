@@ -337,6 +337,10 @@ body {
   background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
 }
 
+.test-button.image {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
 .test-button.multiple {
   background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
 }
