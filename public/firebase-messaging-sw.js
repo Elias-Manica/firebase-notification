@@ -1,5 +1,5 @@
 // Service Worker para Firebase Cloud Messaging
-// Este arquivo deve estar na pasta public para ser acessível na raiz do domínio
+// Este arquivo usa as credenciais reais do Firebase
 
 importScripts(
   'https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js'
@@ -8,14 +8,15 @@ importScripts(
   'https://www.gstatic.com/firebasejs/9.0.0/firebase-messaging-compat.js'
 );
 
-// Configuração do Firebase (mesma configuração do arquivo principal)
+// Configuração do Firebase com credenciais reais
 const firebaseConfig = {
-  apiKey: 'demo-api-key-123456789',
-  authDomain: 'demo-project.firebaseapp.com',
-  projectId: 'demo-project',
-  storageBucket: 'demo-project.appspot.com',
-  messagingSenderId: '123456789',
-  appId: '1:123456789:web:abcdef123456',
+  apiKey: 'AIzaSyBstfhPHiaj8d9HNV3Gpa-o3jNj3cK-N2Q',
+  authDomain: 'poc-notification-firebas-457d3.firebaseapp.com',
+  projectId: 'poc-notification-firebas-457d3',
+  storageBucket: 'poc-notification-firebas-457d3.firebasestorage.app',
+  messagingSenderId: '708794666873',
+  appId: '1:708794666873:web:5eb3a0b4cb5eb15c3ba9a8',
+  measurementId: 'G-YNRJQMS0ZC',
 };
 
 // Inicializar Firebase no service worker
@@ -31,19 +32,9 @@ messaging.onBackgroundMessage((payload) => {
   const notificationTitle = payload.notification?.title || 'Nova notificação';
   const notificationOptions = {
     body: payload.notification?.body || 'Você tem uma nova mensagem!',
-    icon: '/vite.svg', // Ícone da notificação
+    icon: '/vite.svg',
     badge: '/vite.svg',
     data: payload.data || {},
-    actions: [
-      {
-        action: 'open',
-        title: 'Abrir',
-      },
-      {
-        action: 'close',
-        title: 'Fechar',
-      },
-    ],
   };
 
   // Mostrar a notificação

@@ -56,6 +56,16 @@ npm run dev
 - O token FCM será exibido na tela
 - Você pode copiar o token clicando no botão 📋
 - O service worker será registrado automaticamente
+- **O testador de notificações aparecerá** com botões para testar diferentes tipos
+
+### 3. Testando com o Testador
+
+- **🔔 Simples**: Notificação básica de teste
+- **🎉 Boas-vindas**: Notificação de boas-vindas
+- **⚠️ Alerta**: Notificação de alerta com prioridade alta
+- **✅ Sucesso**: Notificação de sucesso com dados customizados
+- **✏️ Customizada**: Crie sua própria notificação
+- **🔄 Múltiplas**: Envia 3 notificações seguidas
 
 ### 3. Testando notificações
 
@@ -92,33 +102,66 @@ src/
 ├── firebase.ts          # Configuração do Firebase e funções FCM
 ├── hooks/
 │   └── useNotifications.ts  # Hook personalizado para gerenciar notificações
+├── components/
+│   └── NotificationTester.tsx  # Componente para testar notificações
 ├── App.tsx              # Componente principal da aplicação
 └── App.css              # Estilos da aplicação
 
 public/
-└── firebase-messaging-sw.js  # Service Worker para notificações
+└── firebase-messaging-sw.js  # Service Worker com credenciais do Firebase
+
+.env                     # Variáveis de ambiente (VAPID Key)
 ```
 
 ## 🔧 Configuração do Firebase
 
-**⚠️ Importante:** Este projeto usa configurações fictícias do Firebase para demonstração. Para usar em produção:
+### 1. Configurar Variáveis de Ambiente
 
-1. Crie um projeto no [Firebase Console](https://console.firebase.google.com/)
-2. Adicione um app web ao projeto
-3. Copie as configurações para `src/firebase.ts`
-4. Gere uma chave VAPID no console do Firebase
-5. Substitua a chave VAPID no código
+1. **Copie o arquivo de exemplo:**
 
-### Exemplo de configuração real:
+   ```bash
+   cp env.example .env
+   ```
+
+2. **Edite o arquivo `.env`** com suas configurações do Firebase:
+   ```env
+   VITE_FIREBASE_API_KEY=sua-api-key
+   VITE_FIREBASE_AUTH_DOMAIN=seu-projeto.firebaseapp.com
+   VITE_FIREBASE_PROJECT_ID=seu-projeto
+   VITE_FIREBASE_STORAGE_BUCKET=seu-projeto.appspot.com
+   VITE_FIREBASE_MESSAGING_SENDER_ID=123456789
+   VITE_FIREBASE_APP_ID=1:123456789:web:abcdef123456
+   VITE_FIREBASE_MEASUREMENT_ID=G-XXXXXXXXXX
+   VITE_FIREBASE_VAPID_KEY=sua-chave-vapid
+   ```
+
+### 2. Obter Chave VAPID
+
+1. Acesse o [Firebase Console](https://console.firebase.google.com/)
+2. Vá para **Project Settings** > **Cloud Messaging**
+3. Na seção **Web configuration**, clique em **Generate key pair**
+4. Copie a chave VAPID gerada
+5. Cole no arquivo `.env` na variável `VITE_FIREBASE_VAPID_KEY`
+
+### 3. Service Worker
+
+O service worker usa as credenciais do Firebase diretamente. As credenciais web do Firebase são públicas por natureza e seguras para uso no frontend.
+
+```bash
+# Executar o projeto
+npm run dev
+```
+
+### Exemplo de configuração:
 
 ```typescript
 const firebaseConfig = {
-  apiKey: 'sua-api-key',
-  authDomain: 'seu-projeto.firebaseapp.com',
-  projectId: 'seu-projeto',
-  storageBucket: 'seu-projeto.appspot.com',
-  messagingSenderId: '123456789',
-  appId: '1:123456789:web:abcdef123456',
+  apiKey: 'your-api-key-here',
+  authDomain: 'your-project.firebaseapp.com',
+  projectId: 'your-project-id',
+  storageBucket: 'your-project.appspot.com',
+  messagingSenderId: 'your-sender-id',
+  appId: 'your-app-id',
 };
 ```
 

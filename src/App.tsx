@@ -1,4 +1,5 @@
 import { useNotifications } from './hooks/useNotifications';
+import { NotificationTester } from './components/NotificationTester';
 import './App.css';
 
 function App() {
@@ -100,6 +101,11 @@ function App() {
               </div>
             )}
           </div>
+        )}
+
+        {/* Testador de Notificações */}
+        {isSupported && permission === 'granted' && (
+          <NotificationTester token={token} />
         )}
 
         {isSupported && permission === 'denied' && (
